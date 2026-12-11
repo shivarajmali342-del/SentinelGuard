@@ -1,11 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body><main class="card">
-<h1>SentinelGuard</h1><p>Banking transaction risk demonstration</p>
-<form method="post">
-<label>Transaction amount</label><input name="amount" type="number" min="1" step="0.01" required>
-<label>Night-time transaction?</label><select name="night"><option value="0">No</option><option value="1">Yes</option></select>
-<label>Foreign transaction?</label><select name="foreign"><option value="0">No</option><option value="1">Yes</option></select>
-<label>New device?</label><select name="new_device"><option value="0">No</option><option value="1">Yes</option></select>
-<button>Check transaction</button></form>
-{% if result %}<div class="result"><h2>{{ result.label }}</h2>{% if result.probability is not none %}<p>Demo risk score: {{ result.probability }}%</p>{% endif %}</div>{% endif %}
-<p class="note">Model test accuracy on generated data: {{ accuracy }}%. Synthetic-data results do not represent real fraud performance.</p>
-</main></body></html>
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ title }}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <main class="card">
+            <h1>SentinelGuard</h1>
+            <p>Banking transaction risk demonstration</p>
+            <form method="post">
+                <label>Transaction amount</label>
+                <input name="amount" type="number" min="1" step="0.01" required>
+                <label>Night-time transaction?</label>
+                <select name="night">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+                <label>Foreign transaction?</label>
+                <select name="foreign">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+                <label>New device?</label>
+                <select name="new_device">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+                <button>Check transaction</button>
+            </form>
+            {% if result %}
+            <div class="result">
+                <h2>{{ result.label }}</h2>
+                {% if result.probability is not none %}
+                <p>Demo risk score: {{ result.probability }}%</p>
+                {% endif %}
+            </div>
+            {% endif %}
+            <p class="note">Model test accuracy on generated data: {{ accuracy }}%. Synthetic-data results do not represent real fraud performance.</p>
+        </main>
+    </body>
+</html>
